@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile Condition="'$(SelfContained)' == 'true'">true</EnableCompressionInSingleFile>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(AppVariant)' == 'Studio'">
+    <AssemblyName>GekkyBloxStudio</AssemblyName>
+    <DefineConstants>$(DefineConstants);STUDIO_BUILD</DefineConstants>
+    <ApplicationIcon>..\WebAssets\studio.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(AppVariant)' != 'Studio'">
+    <AssemblyName>GekkyBlox</AssemblyName>
+    <ApplicationIcon>..\WebAssets\game.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="..\WebAssets\index.html" LogicalName="web/index.html" />
+    <EmbeddedResource Include="..\WebAssets\css\styles.css" LogicalName="web/css/styles.css" />
+    <EmbeddedResource Include="..\WebAssets\js\three-bundle.js" LogicalName="web/js/three-bundle.js" />
+    <EmbeddedResource Include="..\WebAssets\js\audio.js" LogicalName="web/js/audio.js" />
+    <EmbeddedResource Include="..\WebAssets\js\textures.js" LogicalName="web/js/textures.js" />
+    <EmbeddedResource Include="..\WebAssets\js\avatar.js" LogicalName="web/js/avatar.js" />
+    <EmbeddedResource Include="..\WebAssets\js\presets.js" LogicalName="web/js/presets.js" />
+    <EmbeddedResource Include="..\WebAssets\js\engine.js" LogicalName="web/js/engine.js" />
+    <EmbeddedResource Include="..\WebAssets\js\studio.js" LogicalName="web/js/studio.js" />
+    <EmbeddedResource Include="..\WebAssets\js\app.js" LogicalName="web/js/app.js" />
+    <EmbeddedResource Include="..\WebAssets\game.ico" LogicalName="web/game.ico" />
+    <EmbeddedResource Include="..\WebAssets\studio.ico" LogicalName="web/studio.ico" />
+  </ItemGroup>
+
+</Project>

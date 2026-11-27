@@ -1,0 +1,5 @@
+src/BloxVerseHost/bin/
+src/BloxVerseHost/obj/
+.vs/
+_build_deps/
+*.user
