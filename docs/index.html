@@ -7,210 +7,246 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <!-- 3D WebGL Viewport -->
+  <!-- 3D WebGL2 Viewport -->
   <div id="viewport-container"></div>
 
-  <!-- ==================== GEKKYBLOX DESKTOP & WEB HUB ==================== -->
-  <div id="hub-screen">
-    <aside class="hub-sidebar">
-      <div class="brand-logo">
+  <!-- ==================== 1:1 ROBLOX LOGIN / SIGN-UP SCREEN ==================== -->
+  <div id="login-screen" class="hidden">
+    <div class="login-topbar">
+      <select class="prop-select lang-select-sync" style="width:165px;padding:7px 10px;font-weight:700"></select>
+    </div>
+
+    <div class="login-card">
+      <div class="login-brand">
         <div class="tilted-cube"></div>
-        <div>
-          <div class="brand-title">GekkyBlox</div>
-          <div class="brand-sub">Oyun &amp; Stüdyo Evreni</div>
+        <span>GekkyBlox</span>
+      </div>
+
+      <div class="login-tabs">
+        <button class="login-tab active" data-auth-tab="login" data-i18n="login_btn">Giriş Yap</button>
+        <button class="login-tab" data-auth-tab="signup" data-i18n="signup_btn">Kayıt Ol</button>
+      </div>
+
+      <input id="auth-username" class="rbx-input" value="Gekdake" data-i18n-ph="username_ph" placeholder="Kullanıcı Adı">
+      <input id="auth-password" type="password" class="rbx-input" data-i18n-ph="password_ph" placeholder="Şifre (İsteğe Bağlı)">
+
+      <div id="auth-error" style="color:#f74b52;font-size:12px;min-height:16px;text-align:center;font-weight:700"></div>
+
+      <button id="auth-submit-btn" class="rbx-btn-primary" data-i18n="login_btn">Giriş Yap</button>
+
+      <div style="display:flex;align-items:center;gap:10px;color:var(--rbx-dim);font-size:11px">
+        <hr style="flex:1;border-color:var(--rbx-border)"><span style="font-weight:700">KURUCU GİRİŞİ</span><hr style="flex:1;border-color:var(--rbx-border)">
+      </div>
+
+      <button id="btn-founder-quick" class="founder-login-btn" data-i18n="founder_quick">
+        👑 Gekdake (Kurucu Hesabı) ile Giriş Yap
+      </button>
+      <p style="font-size:11.5px;color:var(--rbx-muted);text-align:center;line-height:1.4" data-i18n="founder_hint">
+        Gekdake hesabında Kurucu Dominus, Ban Hammer, Sınırsız G$ ve Admin Paneli açıktır!
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== 1:1 ROBLOX DESKTOP APP SHELL ==================== -->
+  <div id="hub-screen" class="hidden">
+    <header class="rbx-topbar">
+      <div class="rbx-topbar-left">
+        <div class="tilted-cube" style="width:24px;height:24px"></div>
+        <strong style="font-size:19px;letter-spacing:-0.4px">GekkyBlox</strong>
+        <div class="rbx-search-wrap" style="margin-left:14px">
+          <input id="hub-game-search" data-i18n-ph="search_games" placeholder="Deneyimlerde ve oyunlarda ara...">
         </div>
       </div>
 
-      <div class="player-mini-card">
-        <div class="player-mini-dot"></div>
-        <div>
-          <div id="sidebar-player-name" style="font-weight:700;font-size:14px">GekkyOyuncu</div>
-          <div style="font-size:11px;color:var(--text-muted)">Çevrimiçi • Hazır</div>
+      <div class="rbx-topbar-right">
+        <select class="prop-select lang-select-sync" style="width:140px;padding:5px 8px;font-weight:700"></select>
+
+        <div class="bux-header-pill">
+          <span>⬡</span>
+          <span class="gekkybux-amount">∞ 999,999,999 G$</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:7px;background:var(--rbx-card);padding:5px 12px;border-radius:99px;border:1px solid var(--rbx-border)">
+          <strong class="active-username-label" style="font-size:13.5px">Gekdake</strong>
+          <span class="verified-check founder-only-badge">✓</span>
+          <span class="founder-pill founder-only-badge">👑 KURUCU</span>
         </div>
       </div>
+    </header>
 
-      <div class="wallet-pill">
-        <span>💎 GekkyBux</span>
-        <span class="gekkybux-amount">750 G$</span>
-      </div>
+    <aside class="rbx-sidebar">
+      <button class="nav-btn active" data-tab="discover">🏠 <span data-i18n="nav_home">Ana Sayfa</span></button>
+      <button class="nav-btn" data-tab="avatar">🧍 <span data-i18n="nav_avatar">Avatar</span></button>
+      <button class="nav-btn" data-tab="shop">🛒 <span data-i18n="nav_shop">Mağaza</span></button>
+      <button class="nav-btn" data-tab="worlds">🌍 <span data-i18n="nav_worlds">Dünyalarım</span></button>
 
-      <button class="nav-btn active" data-tab="discover">🎮 Keşfet (Oyunlar)</button>
-      <button class="nav-btn" data-tab="shop">🛒 Mağaza (Shop)</button>
-      <button class="nav-btn" data-tab="avatar">🎨 Avatar Creator</button>
-      <button class="nav-btn" data-tab="worlds">🌍 Dünyalarım</button>
+      <button id="btn-open-studio-main" class="nav-btn" style="margin-top:8px;background:rgba(0,162,255,0.16);color:#60c5ff;border:1px solid rgba(0,162,255,0.4)">
+        <div class="tilted-cube studio" style="width:18px;height:18px"></div>
+        <span data-i18n="nav_create">Oluştur (Studio)</span>
+      </button>
 
-      <button id="btn-open-studio-main" class="nav-studio-cta">
-        <div class="tilted-cube studio" style="width:20px;height:20px"></div>
-        <span>GekkyBlox Studio</span>
+      <button class="nav-btn btn-logout-trigger" style="margin-top:auto;color:#ff7b82">
+        🚪 <span data-i18n="nav_logout">Çıkış Yap</span>
       </button>
     </aside>
 
     <main class="hub-main">
-      <!-- Web Download Bar (Visible on GitHub Pages!) -->
+      <!-- Web Download Bar (Visible on GitHub Pages) -->
       <div id="web-download-bar" class="web-download-bar hidden">
-        <span>💻 GekkyBlox'u Windows bilgisayarında tam performansla çalıştırmak için masaüstü .EXE sürümlerini indir!</span>
+        <span>💻 GekkyBlox Windows Masaüstü İstemcisini ve GekkyBlox Studio IDE (.EXE) Sürümünü İndir!</span>
         <div style="display:flex;gap:8px;flex-shrink:0">
-          <a id="dl-game-exe" href="downloads/GekkyBlox.exe" download class="btn" style="background:#0f172a;color:#fff;text-decoration:none">⬇️ GekkyBlox.exe</a>
-          <a id="dl-studio-exe" href="downloads/GekkyBloxStudio.exe" download class="btn" style="background:#0284c7;color:#fff;text-decoration:none">⬇️ GekkyBloxStudio.exe</a>
+          <a href="downloads/GekkyBlox.exe" download class="btn" style="background:#111214;text-decoration:none">⬇️ GekkyBlox.exe</a>
+          <a href="downloads/GekkyBloxStudio.exe" download class="btn" style="background:#191b1d;text-decoration:none">⬇️ GekkyBloxStudio.exe</a>
         </div>
       </div>
 
-      <!-- DISCOVER TAB -->
+      <!-- DISCOVER / HOME TAB -->
       <section id="tab-discover">
-        <div class="hub-banner">
-          <div>
-            <h2>🚀 GekkyBlox Dünyasına Hoş Geldin!</h2>
-            <p>Parkur, Nextbot Kaçış, Fabrika Tycoon veya Kılıç Arenası oynayarak <strong>GekkyBux (G$)</strong> kazan, <strong>Mağaza</strong>'dan Dominus, Kanat, Lazer Kılıcı ve Jetpack al, <strong>Avatar Creator</strong>'da kendi piksel tişörtünü çiz ve <strong>GekkyBlox Studio</strong> ile kendi oyununu <strong>.EXE</strong> olarak üret!</p>
-          </div>
-          <button id="btn-banner-studio" class="btn btn-play" style="white-space:nowrap;padding:13px 22px">🛠️ Kendi Oyununu Yap</button>
-        </div>
-
-        <div class="hub-header">
-          <h1>🔥 Öne Çıkan GekkyBlox Oyunları</h1>
-          <span style="color:var(--text-muted);font-size:13px">F11: Tam Ekran • Oyun oynayarak GekkyBux kazan!</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+          <h2 style="font-size:22px;font-weight:800" data-i18n="recommended">Önerilen Deneyimler</h2>
+          <span style="font-size:12.5px;color:var(--rbx-muted)">ESC: Grafik &amp; Ayarlar • Shift: Shift-Lock</span>
         </div>
         <div id="discover-grid" class="games-grid"></div>
       </section>
 
-      <!-- SHOP TAB -->
+      <!-- MARKETPLACE / SHOP TAB -->
       <section id="tab-shop" class="hidden">
-        <div class="hub-header">
-          <h1>🛒 GekkyBlox Mağazası (Avatar &amp; VIP Gamepass)</h1>
-          <div class="wallet-pill" style="margin:0;gap:10px"><span>Cüzdan:</span><span class="gekkybux-amount">750 G$</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h2 style="font-size:22px;font-weight:800" data-i18n="marketplace_title">GekkyBlox Mağazası (Marketplace)</h2>
         </div>
-        <div class="option-pills" style="margin-bottom:20px">
+        <div class="option-pills" style="margin-bottom:18px">
           <button class="pill-btn active" data-shop-filter="all">🌟 Tümü</button>
-          <button class="pill-btn" data-shop-filter="hat">👑 Şapkalar &amp; Dominus</button>
-          <button class="pill-btn" data-shop-filter="back">🦇 Kanat &amp; Sırt Aksesuarları</button>
-          <button class="pill-btn" data-shop-filter="fx">🔥 Yüzler &amp; Koşu İzleri</button>
-          <button class="pill-btn" data-shop-filter="gear">🗡️ VIP Silahlar &amp; Jetpack (Gamepass)</button>
+          <button class="pill-btn" data-shop-filter="founder">👑 Gekdake Özel</button>
+          <button class="pill-btn" data-shop-filter="hat">🎩 Şapkalar &amp; Dominus</button>
+          <button class="pill-btn" data-shop-filter="back">🌌 Kanatlar &amp; Sırt</button>
+          <button class="pill-btn" data-shop-filter="fx">⚡ Yüzler &amp; Auralar</button>
+          <button class="pill-btn" data-shop-filter="gear">🔨 Ban Hammer &amp; Gamepass</button>
         </div>
         <div id="shop-grid" class="games-grid"></div>
       </section>
 
-      <!-- AVATAR CREATOR TAB -->
+      <!-- AVATAR EDITOR & CREATOR TAB -->
       <section id="tab-avatar" class="hidden">
-        <div class="hub-header">
-          <h1>🎨 GekkyBlox Avatar Creator &amp; Düzenleyici</h1>
-          <button id="btn-save-outfit" class="btn btn-accent">💾 Bu Kombini Kaydet</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h2 style="font-size:22px;font-weight:800" data-i18n="avatar_editor_title">Avatar Düzenleyici &amp; Creator</h2>
+          <button id="btn-save-outfit" class="btn btn-play" data-i18n="save_outfit">💾 Kostümü Kaydet</button>
         </div>
         <div class="avatar-layout">
-          <div class="avatar-preview-box" style="height:540px">
+          <div class="avatar-preview-box">
+            <div class="rig-toggle-floating">
+              <button data-rigType="R6">R6</button>
+              <button data-rigType="R15" class="active">R15</button>
+            </div>
             <div id="avatar-preview-canvas-wrap"></div>
-            <div style="padding:10px;text-align:center;font-size:11.5px;color:var(--text-muted);border-top:1px solid var(--border)">
-              Fareyle sürükleyerek karakteri 360° çevirebilirsin!
+            <div style="padding:9px;text-align:center;font-size:11.5px;color:var(--rbx-muted);border-top:1px solid var(--rbx-border)">
+              360° Canlı Önizleme • R6 / R15 Anlık Geçiş
             </div>
           </div>
 
           <div class="avatar-controls-panel">
-            <div class="prop-row">
-              <label>Oyuncu Adı</label>
-              <input id="av-name" class="prop-input" maxlength="16" placeholder="GekkyOyuncu">
-            </div>
-
             <div>
-              <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text-muted)">Hazır Kostümler &amp; Kayıtlı Kombinler</div>
+              <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--rbx-muted)">Hazır Kombinler &amp; Kayıtlı Kostümler</div>
               <div class="option-pills" style="margin-bottom:6px">
-                <button class="pill-btn" data-outfit="noob">🟨 Klasik Noob</button>
-                <button class="pill-btn" data-outfit="gekkyking">👑 Gekky Kralı</button>
-                <button class="pill-btn" data-outfit="cyber">🤖 Siber Jetpack</button>
-                <button class="pill-btn" data-outfit="dominuslord">😈 Dominus Lordu</button>
-                <button class="pill-btn" data-outfit="gentleman">🎩 Samuray Centilmen</button>
+                <button class="pill-btn" data-outfit="gekdake_founder" data-founder-item="1">👑 Gekdake Kurucu Seti</button>
+                <button class="pill-btn" data-outfit="noob">🟨 Klasik Noob (R6)</button>
+                <button class="pill-btn" data-outfit="bacon_pro">🎧 Pro Gamer (R15)</button>
+                <button class="pill-btn" data-outfit="dominuslord">😈 Dominus Lord</button>
+                <button class="pill-btn" data-outfit="gentleman">🎩 Centilmen</button>
               </div>
               <div id="saved-outfits-list" class="option-pills"></div>
             </div>
 
             <div>
-              <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text-muted)">Vücut Oranı (Body Scale)</div>
+              <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--rbx-muted)">Vücut Ölçeği (Scale)</div>
               <div class="option-pills">
-                <button class="pill-btn" data-bodyScale="classic">🧍 Klasik R6</button>
-                <button class="pill-btn" data-bodyScale="tall">🦒 Uzun Atletik</button>
-                <button class="pill-btn" data-bodyScale="chibi">🐣 Mini Chibi</button>
-                <button class="pill-btn" data-bodyScale="tank">🦍 Dev Tank</button>
+                <button class="pill-btn" data-bodyScale="classic">Klasik</button>
+                <button class="pill-btn" data-bodyScale="tall">Uzun (Tall)</button>
+                <button class="pill-btn" data-bodyScale="chibi">Mini (Chibi)</button>
+                <button class="pill-btn" data-bodyScale="tank">Kaslı (Tank)</button>
               </div>
             </div>
 
             <div>
-              <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text-muted)">Uzuv Renkleri (Her Parça Ayrı Boyanabilir!)</div>
-              <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;font-size:11px;color:var(--text-muted)">
-                <div>Baş<input id="av-headColor" type="color" class="prop-input" style="height:32px"></div>
-                <div>Gövde<input id="av-torsoColor" type="color" class="prop-input" style="height:32px"></div>
-                <div>Sol Kol<input id="av-leftArmColor" type="color" class="prop-input" style="height:32px"></div>
-                <div>Sağ Kol<input id="av-rightArmColor" type="color" class="prop-input" style="height:32px"></div>
-                <div>Sol Bacak<input id="av-leftLegColor" type="color" class="prop-input" style="height:32px"></div>
-                <div>Sağ Bacak<input id="av-rightLegColor" type="color" class="prop-input" style="height:32px"></div>
+              <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--rbx-muted)">Uzuv Renkleri (Head, Torso, Arms, Legs)</div>
+              <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;font-size:11px;color:var(--rbx-muted)">
+                <div>Baş<input id="av-headColor" type="color" class="prop-input" style="height:30px"></div>
+                <div>Gövde<input id="av-torsoColor" type="color" class="prop-input" style="height:30px"></div>
+                <div>Sol Kol<input id="av-leftArmColor" type="color" class="prop-input" style="height:30px"></div>
+                <div>Sağ Kol<input id="av-rightArmColor" type="color" class="prop-input" style="height:30px"></div>
+                <div>Sol Bacak<input id="av-leftLegColor" type="color" class="prop-input" style="height:30px"></div>
+                <div>Sağ Bacak<input id="av-rightLegColor" type="color" class="prop-input" style="height:30px"></div>
               </div>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
               <div>
-                <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text-muted)">Yüz İfadesi</div>
-                <div class="option-pills">
-                  <button class="pill-btn" data-face="smile">😊 Gülüş</button>
-                  <button class="pill-btn" data-face="cool">😎 Gözlük</button>
-                  <button class="pill-btn" data-face="epic">😄 Epic</button>
-                  <button class="pill-btn" data-face="angry">😠 Kızgın</button>
-                  <button class="pill-btn" data-face="robot">🤖 Vizör</button>
-                  <button class="pill-btn" data-face="vampire">🧛 Vampir</button>
-                  <button class="pill-btn" data-face="gold">🤩 Altın</button>
-                </div>
-              </div>
-              <div>
-                <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text-muted)">Şapka / Başlık</div>
+                <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--rbx-muted)">Şapkalar</div>
                 <div class="option-pills">
                   <button class="pill-btn" data-hat="none">🚫 Yok</button>
-                  <button class="pill-btn" data-hat="crown">👑 Taç</button>
-                  <button class="pill-btn" data-hat="tophat">🎩 Silindir</button>
-                  <button class="pill-btn" data-hat="headphones">🎧 Kulaklık</button>
+                  <button class="pill-btn" data-hat="gekky_founder" data-founder-item="1">👑 Kurucu Dominus</button>
+                  <button class="pill-btn" data-hat="crown">👑 Kral Tacı</button>
                   <button class="pill-btn" data-hat="valkyrie">🪽 Valkyrie</button>
                   <button class="pill-btn" data-hat="dominus">😈 Dominus</button>
+                  <button class="pill-btn" data-hat="headphones">🎧 Kulaklık</button>
+                  <button class="pill-btn" data-hat="tophat">🎩 Silindir</button>
                   <button class="pill-btn" data-hat="astronaut">👨‍🚀 Astronot</button>
                 </div>
               </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
               <div>
-                <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text-muted)">Sırt Aksesuarı</div>
+                <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--rbx-muted)">Sırt &amp; Kanatlar</div>
                 <div class="option-pills">
                   <button class="pill-btn" data-backItem="none">🚫 Yok</button>
-                  <button class="pill-btn" data-backItem="wings">🦇 Kanatlar</button>
-                  <button class="pill-btn" data-backItem="katanas">⚔️ Çift Katana</button>
-                  <button class="pill-btn" data-backItem="jetpack">🚀 Sırt Roketi</button>
+                  <button class="pill-btn" data-backItem="galaxy_wings" data-founder-item="1">🌌 Galaksi Kanat</button>
+                  <button class="pill-btn" data-backItem="wings">🦇 Ateş Kanat</button>
+                  <button class="pill-btn" data-backItem="katanas">⚔️ Katana</button>
+                  <button class="pill-btn" data-backItem="jetpack">🚀 Jetpack</button>
                   <button class="pill-btn" data-backItem="cape">🧣 Pelerin</button>
                 </div>
               </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
               <div>
-                <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text-muted)">Koşu İzi / Aura</div>
+                <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--rbx-muted)">Yüzler (Faces)</div>
+                <div class="option-pills">
+                  <button class="pill-btn" data-face="smile">😊 Classic</button>
+                  <button class="pill-btn" data-face="cool">😎 Cool</button>
+                  <button class="pill-btn" data-face="epic">😄 Epic</button>
+                  <button class="pill-btn" data-face="gold">🤩 Gold</button>
+                  <button class="pill-btn" data-face="vampire">🧛 Vampir</button>
+                  <button class="pill-btn" data-face="robot">🤖 Cyber</button>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--rbx-muted)">Aura &amp; Koşu İzi</div>
                 <div class="option-pills">
                   <button class="pill-btn" data-trail="none">🚫 Yok</button>
+                  <button class="pill-btn" data-trail="founder_lightning" data-founder-item="1">⚡ Kurucu Şimşek</button>
                   <button class="pill-btn" data-trail="fire">🔥 Ateş</button>
                   <button class="pill-btn" data-trail="rainbow">🌈 Gökkuşağı</button>
-                  <button class="pill-btn" data-trail="cyber">⚡ Siber</button>
+                  <button class="pill-btn" data-trail="cyber">💠 Siber</button>
                 </div>
               </div>
             </div>
 
-            <!-- T-Shirt Selector + Live 8x8 Pixel Art Creator! -->
             <div>
-              <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--text-muted)">Tişört Amblemi &amp; Kendi Piksel Tişörtünü Çiz!</div>
-              <div class="option-pills" style="margin-bottom:10px">
+              <div style="font-size:12px;font-weight:800;margin-bottom:6px;color:var(--rbx-muted)">T-Shirt &amp; 8x8 Piksel Tasarım Stüdyosu</div>
+              <div class="option-pills" style="margin-bottom:8px">
                 <button class="pill-btn" data-tShirt="none">🚫 Düz</button>
-                <button class="pill-btn" data-tShirt="gekky">👑 Gekky Logo</button>
-                <button class="pill-btn" data-tShirt="flame">🔥 Ateş</button>
-                <button class="pill-btn" data-tShirt="tuxedo">🤵 Smokin</button>
-                <button class="pill-btn" data-tShirt="cybercore">💠 Siber</button>
-                <button class="pill-btn" data-tShirt="custom">🎨 Özel Çizimim</button>
+                <button class="pill-btn" data-tShirt="gekky">👑 Gekky</button>
+                <button class="pill-btn" data-tShirt="flame">🔥 Flame</button>
+                <button class="pill-btn" data-tShirt="tuxedo">🤵 Tuxedo</button>
+                <button class="pill-btn" data-tShirt="cybercore">💠 Cyber</button>
+                <button class="pill-btn" data-tShirt="custom">🎨 Özel Çizim</button>
               </div>
               <div class="pixel-editor-wrap">
                 <div id="tshirt-pixel-grid" class="pixel-grid"></div>
-                <div style="display:flex;flex-direction:column;gap:8px;font-size:12px">
-                  <strong>🖌️ 8x8 Piksel Tişört Stüdyosu</strong>
-                  <span style="color:var(--text-muted)">Sol tık ile boya, sağ tık ile sil. Gövde üzerinde anında görünür!</span>
+                <div style="display:flex;flex-direction:column;gap:6px;font-size:12px">
+                  <strong>🖌️ Canlı Tişört Çizim Tablosu</strong>
+                  <span style="color:var(--rbx-muted)">Sol tık: Boya • Sağ tık: Sil</span>
                   <div style="display:flex;gap:8px;align-items:center">
-                    <span>Fırça Rengi:</span>
-                    <input id="pixel-brush-color" type="color" value="#fde047" style="width:42px;height:30px;background:none;border:none;cursor:pointer">
-                    <button id="btn-clear-pixels" class="btn btn-danger" style="padding:5px 10px">Temizle</button>
+                    <input id="pixel-brush-color" type="color" value="#fde047" style="width:38px;height:28px;border:none;background:none;cursor:pointer">
+                    <button id="btn-clear-pixels" class="btn btn-danger" style="padding:4px 10px">Temizle</button>
                   </div>
                 </div>
               </div>
@@ -219,13 +255,13 @@
         </div>
       </section>
 
-      <!-- MY WORLDS TAB -->
+      <!-- MY CREATIONS / WORLDS TAB -->
       <section id="tab-worlds" class="hidden">
-        <div class="hub-header">
-          <h1>🌍 Stüdyo Dünyalarım</h1>
-          <div style="display:flex;gap:10px">
-            <button id="btn-import-blox" class="btn">📂 .blox Dosyası Aç</button>
-            <button id="btn-new-world" class="btn btn-accent">+ Yeni Dünya Oluştur</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+          <h2 style="font-size:22px;font-weight:800" data-i18n="my_creations">Oluşturduklarım &amp; Dünyalarım</h2>
+          <div style="display:flex;gap:8px">
+            <button id="btn-import-blox" class="btn" data-i18n="import_file">📂 .blox Dosyası Aç</button>
+            <button id="btn-new-world" class="btn btn-accent" data-i18n="new_experience">+ Yeni Deneyim Oluştur</button>
           </div>
         </div>
         <div id="myworlds-grid" class="games-grid"></div>
@@ -233,161 +269,336 @@
     </main>
   </div>
 
-  <!-- ==================== IN-GAME PLAY HUD ==================== -->
+  <!-- ==================== 1:1 ROBLOX IN-GAME HUD & UNIBAR ==================== -->
   <div id="play-hud" class="hidden">
-    <div class="hud-topbar">
-      <button id="hud-leave-btn" class="hud-icon-btn">🏠 Ana Menü</button>
-      <button id="hud-reset-btn" class="hud-icon-btn" title="R Tuşu">💀 Sıfırla (R)</button>
-      <button id="hud-fullscreen-btn" class="hud-icon-btn" title="F11">⛶ Tam Ekran</button>
+    <div class="rbx-unibar">
+      <button id="unibar-esc-btn" class="unibar-pill" title="ESC Menüsü">
+        <div class="tilted-cube" style="width:16px;height:16px"></div>
+      </button>
+      <button id="unibar-chat-btn" class="unibar-pill" title="Sohbet">💬</button>
+      <button id="unibar-admin-btn" class="unibar-pill hidden" style="border-color:#fbbf24;color:#fde047">👑 Admin</button>
     </div>
 
+    <div id="perf-stats-bar" class="hidden">FPS: 60 | Render: 1.8ms | Parts: 0</div>
+
     <div class="hud-status-center">
-      <div class="health-bar-wrap">
-        <div id="hud-hp-fill" class="health-bar-fill"></div>
-        <div id="hud-hp-text" class="health-bar-text">CAN: 100 / 100</div>
-      </div>
       <div id="hud-toast" class="game-toast hidden"></div>
     </div>
 
-    <div class="hud-leaderstats">
-      <div class="leaderstats-title"><span>GEKKYBLOX SKOR</span><span>CANLI</span></div>
+    <div id="hud-leaderstats-box" class="hud-leaderstats">
+      <div class="leaderstats-title"><span>Oyuncular (Tab)</span><span>Liderlik</span></div>
       <div id="hud-leaderstats-rows"></div>
     </div>
 
     <div id="shiftlock-crosshair" class="hidden"></div>
 
-    <div class="hud-chat">
+    <div id="hud-chat-box" class="hud-chat">
       <div id="chat-messages" class="chat-messages"></div>
-      <input id="chat-input" class="chat-input" placeholder="'/' ile sohbet (/gold, /sword, /jetpack, /speed)...">
+      <input id="chat-input" class="chat-input" placeholder="'/' ile sohbet (/fly, /banhammer, /gold, /jetpack)...">
+    </div>
+
+    <div class="rbx-health-bottom">
+      <div id="hud-hp-fill" class="health-bar-fill"></div>
     </div>
 
     <div id="hud-hotbar" class="hud-hotbar"></div>
   </div>
 
-  <!-- ==================== GEKKYBLOX STUDIO IDE ==================== -->
-  <div id="studio-ui" class="hidden">
-    <header class="studio-ribbon">
-      <div class="ribbon-top-bar">
-        <div style="display:flex;align-items:center;gap:8px">
-          <div class="tilted-cube studio" style="width:18px;height:18px"></div>
-          <strong style="font-size:13.5px;letter-spacing:0.2px">GekkyBlox Studio</strong>
-          <div class="ribbon-divider"></div>
-          <button id="btn-studio-home" class="studio-btn">🏠 Hub</button>
-          <button id="btn-studio-new" class="studio-btn">📄 Yeni</button>
-          <button id="btn-studio-open" class="studio-btn">📂 Aç</button>
-          <button id="btn-studio-save" class="studio-btn" title="Ctrl+S">💾 Kaydet</button>
-          <button id="btn-studio-saveas" class="studio-btn">📥 .blox Çıkar</button>
-          <button id="btn-studio-export-exe" class="studio-btn active" title="Oyunu tek başına çalışan .EXE olarak paketle">📦 .EXE Oyun Olarak Paketle</button>
+  <!-- ==================== 1:1 ROBLOX ESC MENU OVERLAY ==================== -->
+  <div id="pause-modal" class="hidden">
+    <div class="rbx-esc-shell">
+      <div class="rbx-esc-tabs">
+        <button class="rbx-esc-tab" data-esc-tab="people">👥 <span data-i18n="esc_people">Oyuncular</span></button>
+        <button class="rbx-esc-tab active" data-esc-tab="settings">⚙️ <span data-i18n="esc_settings">Ayarlar</span></button>
+        <button id="esc-tab-admin-btn" class="rbx-esc-tab hidden" data-esc-tab="admin" style="color:#fde047">👑 <span data-i18n="esc_Admin">Kurucu Admin</span></button>
+        <button class="rbx-esc-tab" data-esc-tab="help">❓ <span data-i18n="esc_help">Yardım</span></button>
+      </div>
+
+      <div class="rbx-esc-body">
+        <!-- PEOPLE PANE -->
+        <div id="esc-pane-people" class="hidden">
+          <div id="esc-people-list"></div>
         </div>
 
-        <div class="ribbon-play-controls">
-          <button id="btn-studio-play" class="studio-btn play">▶ OYNA TEST ET (F5)</button>
-          <button id="btn-studio-stop" class="studio-btn stop hidden">⏹ DURDUR (Shift+F5)</button>
+        <!-- SETTINGS PANE (100% Live Wired!) -->
+        <div id="esc-pane-settings">
+          <div class="esc-setting-row">
+            <span data-i18n="set_language">Dil (Language)</span>
+            <select class="prop-select lang-select-sync" style="max-width:260px;padding:7px"></select>
+          </div>
+
+          <div class="esc-setting-row">
+            <span data-i18n="set_cam_mode">Kamera Modu</span>
+            <select id="set-cam-mode" class="prop-select" style="max-width:260px;padding:7px">
+              <option value="classic">Classic (Klasik Yörünge)</option>
+              <option value="follow">Follow (Otomatik Takip)</option>
+              <option value="firstperson">LockFirstPerson (Birinci Şahıs)</option>
+            </select>
+          </div>
+
+          <div class="esc-setting-row">
+            <span data-i18n="set_shiftlock">Shift Lock (Omuz Kamerası)</span>
+            <button id="btn-toggle-shiftlock" class="btn" style="width:140px;justify-content:center">Açık</button>
+          </div>
+
+          <div class="esc-setting-row">
+            <span data-i18n="set_sens">Kamera Hassasiyeti</span>
+            <div style="display:flex;align-items:center;gap:12px">
+              <input id="set-sens" type="range" min="0.2" max="3.0" step="0.1" value="1.0" style="width:220px">
+              <span id="lbl-sens">1.0x</span>
+            </div>
+          </div>
+
+          <div class="esc-setting-row">
+            <span data-i18n="set_fov">Görüş Açısı (FOV)</span>
+            <div style="display:flex;align-items:center;gap:12px">
+              <input id="set-fov" type="range" min="50" max="110" step="1" value="70" style="width:220px">
+              <span id="lbl-fov">70°</span>
+            </div>
+          </div>
+
+          <div class="esc-setting-row">
+            <span data-i18n="set_volume">Ana Ses Seviyesi</span>
+            <div style="display:flex;align-items:center;gap:12px">
+              <input id="set-vol" type="range" min="0" max="100" step="5" value="80" style="width:220px">
+              <span id="lbl-vol">80%</span>
+            </div>
+          </div>
+
+          <div class="esc-setting-row">
+            <span data-i18n="set_gfx_mode">Grafik Modu</span>
+            <select id="set-gfx-mode" class="prop-select" style="max-width:260px;padding:7px">
+              <option value="auto">Automatic (Otomatik)</option>
+              <option value="manual">Manual (Manuel 1-10)</option>
+            </select>
+          </div>
+
+          <div class="esc-setting-row">
+            <span data-i18n="set_gfx_quality">Grafik Kalitesi (1-10)</span>
+            <div id="gfx-bars-wrap" class="gfx-bars"></div>
+          </div>
+
+          <div class="esc-setting-row">
+            <span data-i18n="set_shadows">Gerçek Zamanlı Gölgeler</span>
+            <button id="btn-toggle-shadows" class="btn" style="width:140px;justify-content:center">Açık</button>
+          </div>
+
+          <div class="esc-setting-row">
+            <span data-i18n="set_fps">Performans Sayacı (FPS)</span>
+            <button id="btn-toggle-fps" class="btn" style="width:140px;justify-content:center">Kapalı</button>
+          </div>
+
+          <div class="esc-setting-row">
+            <span data-i18n="set_fullscreen">Tam Ekran (F11)</span>
+            <button id="btn-toggle-fullscreen" class="btn btn-accent" style="width:160px;justify-content:center">⛶ Değiştir (F11)</button>
+          </div>
+        </div>
+
+        <!-- GEKDAKE FOUNDER ADMIN PANE -->
+        <div id="esc-pane-admin" class="hidden">
+          <div style="background:linear-gradient(90deg, rgba(251,191,36,0.18), transparent);border:1px solid rgba(251,191,36,0.5);padding:12px 16px;border-radius:8px;margin-bottom:16px">
+            <strong style="color:#fde047">👑 Gekdake Kurucu HD Admin Konsolu</strong>
+            <div style="font-size:12px;color:var(--rbx-muted)">Bu panel yalnızca Kurucu Gekdake hesabında aktiftir.</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <button id="adm-fly" class="btn btn-accent" style="justify-content:center;padding:12px">✈️ Fly (Uçuş): KAPALI</button>
+            <button id="adm-god" class="btn btn-play" style="justify-content:center;padding:12px">🛡️ Ölümsüzlük: KAPALI</button>
+            <button id="adm-banhammer" class="btn" style="justify-content:center;padding:12px;border-color:#fbbf24;color:#fde047">🔨 Ban Hammer Kuşan</button>
+            <button id="adm-speed" class="btn" style="justify-content:center;padding:12px">⚡ Hız Çarpanı Artır (1x/2x/3x)</button>
+            <button id="adm-coinrain" class="btn" style="justify-content:center;padding:12px">🪙 Gökyüzünden Altın Yağmuru</button>
+            <button id="adm-nuke" class="btn btn-danger" style="justify-content:center;padding:12px">💥 Dev Şok Patlaması</button>
+            <button id="adm-spawnbot" class="btn" style="justify-content:center;padding:12px">🤖 Gladyatör Bot Çağır</button>
+            <button id="adm-spawnnextbot" class="btn" style="justify-content:center;padding:12px">👁️ Nextbot Çağır</button>
+          </div>
+          <div style="margin-top:16px;display:flex;gap:8px;align-items:center">
+            <span style="font-size:12.5px;font-weight:700">Zaman / Gökyüzü:</span>
+            <button class="btn" data-adm-sky="day">☀️ Gündüz</button>
+            <button class="btn" data-adm-sky="sunset">🌇 Gün Batımı</button>
+            <button class="btn" data-adm-sky="night">🌙 Gece</button>
+            <button class="btn" data-adm-sky="backrooms">👁️ Korku Sisi</button>
+          </div>
+        </div>
+
+        <!-- HELP PANE -->
+        <div id="esc-pane-help" class="hidden">
+          <div style="display:grid;gap:10px;font-size:13px">
+            <div class="esc-setting-row"><span>Hareket &amp; Zıplama</span><span><code>W A S D</code> + <code>Space</code></span></div>
+            <div class="esc-setting-row"><span>Kamera Çevirme &amp; Zoom</span><span><code>Sağ Tık Sürükle</code> + <code>Tekerlek</code></span></div>
+            <div class="esc-setting-row"><span>Shift-Lock (Omuz Nişangahı)</span><span><code>Sol Shift</code></span></div>
+            <div class="esc-setting-row"><span>Envanter Kuşanma &amp; Saldırı</span><span><code>1 - 6</code> Tuşları + <code>Sol Tık</code></span></div>
+            <div class="esc-setting-row"><span>Sohbet &amp; Komutlar</span><span><code>/fly</code>, <code>/banhammer</code>, <code>/gold</code>, <code>/jetpack</code></span></div>
+            <div class="esc-setting-row"><span>Oyuncu Listesi Gizle/Göster</span><span><code>Tab</code></span></div>
+          </div>
         </div>
       </div>
 
-      <div class="ribbon-tools-row">
-        <button class="studio-btn" data-gizmo-mode="select" title="Kısayol: 1">🖱️ Seç (1)</button>
-        <button class="studio-btn active" data-gizmo-mode="translate" title="Kısayol: 2">✥ Taşı (2)</button>
-        <button class="studio-btn" data-gizmo-mode="rotate" title="Kısayol: 3">🔄 Döndür (3)</button>
-        <button class="studio-btn" data-gizmo-mode="scale" title="Kısayol: 4">⤢ Boyutlandır (4)</button>
+      <div class="rbx-esc-footer">
+        <button id="pause-reset" class="btn" style="justify-content:center;padding:11px">[ R ] <span data-i18n="esc_reset">Karakteri Sıfırla</span></button>
+        <button id="pause-leave" class="btn btn-danger" style="justify-content:center;padding:11px">[ L ] <span data-i18n="esc_leave">Oyundan Ayrıl</span></button>
+        <button id="pause-resume" class="btn btn-play" style="justify-content:center;padding:11px">[ ESC ] <span data-i18n="esc_resume">Oyuna Dön</span></button>
+      </div>
+    </div>
+  </div>
 
-        <div class="ribbon-divider"></div>
-        <span style="font-size:11.5px;color:var(--text-muted)">Izgara (Snap):</span>
-        <select id="studio-snap-select" class="prop-select" style="width:82px">
-          <option value="0">Serbest</option>
-          <option value="0.5">0.5 Stud</option>
-          <option value="1" selected>1 Stud</option>
-          <option value="2">2 Stud</option>
-          <option value="4">4 Stud</option>
-        </select>
+  <!-- ==================== 1:1 ROBLOX STUDIO DARK IDE ==================== -->
+  <div id="studio-ui" class="hidden">
+    <header class="studio-ribbon">
+      <div class="studio-menu-strip">
+        <div style="display:flex;align-items:center;gap:4px">
+          <div class="tilted-cube studio" style="width:16px;height:16px;margin-right:6px"></div>
+          <strong style="font-size:12px;margin-right:10px">GekkyBlox Studio</strong>
+          <button class="ribbon-tab-btn active" data-rib-tab="home">HOME</button>
+          <button class="ribbon-tab-btn" data-rib-tab="model">MODEL</button>
+          <button class="ribbon-tab-btn" data-rib-tab="avatar">AVATAR / RIG</button>
+          <button class="ribbon-tab-btn" data-rib-tab="test">TEST</button>
+          <button class="ribbon-tab-btn" data-rib-tab="view">VIEW</button>
+        </div>
 
-        <div class="ribbon-divider"></div>
-        <button id="btn-studio-dup" class="studio-btn" title="Ctrl+D">📋 Çoğalt</button>
-        <button id="btn-studio-del" class="studio-btn" title="Delete">🗑️ Sil</button>
-        <button id="btn-studio-undo" class="studio-btn" title="Ctrl+Z">↩️ Geri Al</button>
-        <button id="btn-studio-redo" class="studio-btn" title="Ctrl+Y">↪️ İleri Al</button>
-        <span style="margin-left:auto;font-size:11px;color:var(--text-muted)">Sağ Tık + WASD/QE: Uçuş Kamerası • F: Odaklan</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <select class="prop-select lang-select-sync" style="width:120px;padding:2px 6px;font-size:11px"></select>
+          <span style="font-size:11.5px;color:#ccc">👤 <strong class="active-username-label">Gekdake</strong> <span class="verified-check founder-only-badge">✓</span></span>
+          <button id="btn-studio-home" class="studio-btn">🏠 Hub</button>
+          <button class="studio-btn btn-logout-trigger">Çıkış</button>
+        </div>
+      </div>
+
+      <!-- HOME RIBBON PANE -->
+      <div class="ribbon-pane" data-rib-pane="home">
+        <button id="btn-studio-new" class="rib-tool"><span class="ic">📄</span><span>Yeni</span></button>
+        <button id="btn-studio-open" class="rib-tool"><span class="ic">📂</span><span>Aç</span></button>
+        <button id="btn-studio-save" class="rib-tool"><span class="ic">💾</span><span>Kaydet</span></button>
+        <div class="rib-sep"></div>
+        <button class="rib-tool" data-gizmo-mode="select"><span class="ic">🖱️</span><span>Select</span></button>
+        <button class="rib-tool active" data-gizmo-mode="translate"><span class="ic">✥</span><span>Move</span></button>
+        <button class="rib-tool" data-gizmo-mode="scale"><span class="ic">⤢</span><span>Scale</span></button>
+        <button class="rib-tool" data-gizmo-mode="rotate"><span class="ic">🔄</span><span>Rotate</span></button>
+        <div class="rib-sep"></div>
+        <button id="btn-studio-dup" class="rib-tool"><span class="ic">📋</span><span>Duplicate</span></button>
+        <button id="btn-studio-del" class="rib-tool"><span class="ic">🗑️</span><span>Delete</span></button>
+        <button id="btn-studio-undo" class="rib-tool"><span class="ic">↩️</span><span>Undo</span></button>
+        <button id="btn-studio-redo" class="rib-tool"><span class="ic">↪️</span><span>Redo</span></button>
+        <div class="rib-sep"></div>
+        <button class="rib-tool play btn-studio-play-trigger"><span class="ic">▶️</span><span>Play (F5)</span></button>
+        <button class="rib-tool stop hidden btn-studio-stop-trigger"><span class="ic">⏹️</span><span>Stop</span></button>
+        <button class="rib-tool active btn-studio-export-exe-trigger"><span class="ic">📦</span><span>.EXE Yap</span></button>
+      </div>
+
+      <!-- MODEL RIBBON PANE -->
+      <div class="ribbon-pane hidden" data-rib-pane="model">
+        <button class="rib-tool" data-insert-shape="Block"><span class="ic">🧱</span><span>Part</span></button>
+        <button class="rib-tool" data-insert-shape="Sphere"><span class="ic">🔵</span><span>Sphere</span></button>
+        <button class="rib-tool" data-insert-shape="Wedge"><span class="ic">📐</span><span>Wedge</span></button>
+        <button class="rib-tool" data-insert-shape="Cylinder"><span class="ic">🛢️</span><span>Cylinder</span></button>
+        <button class="rib-tool" data-insert-shape="Spawn"><span class="ic">💠</span><span>Spawn</span></button>
+        <div class="rib-sep"></div>
+        <div style="display:flex;flex-direction:column;gap:4px;font-size:11px;color:#ccc;padding:0 6px">
+          <span>Move Grid Snap:</span>
+          <select id="studio-snap-select" class="prop-select" style="width:105px">
+            <option value="0">Off (Serbest)</option>
+            <option value="0.5">0.5 Studs</option>
+            <option value="1" selected>1 Stud</option>
+            <option value="2">2 Studs</option>
+            <option value="4">4 Studs</option>
+          </select>
+        </div>
+        <div class="rib-sep"></div>
+        <button id="btn-studio-saveas" class="rib-tool"><span class="ic">📥</span><span>.blox İndir</span></button>
+        <button class="rib-tool active btn-studio-export-exe-trigger"><span class="ic">🚀</span><span>Publish .EXE</span></button>
+      </div>
+
+      <!-- AVATAR / RIG BUILDER RIBBON PANE -->
+      <div class="ribbon-pane hidden" data-rib-pane="avatar">
+        <button class="rib-tool" data-spawn-rig="r6"><span class="ic">🧍</span><span>R6 Rig</span></button>
+        <button class="rib-tool" data-spawn-rig="r15"><span class="ic">🏃</span><span>R15 Rig</span></button>
+        <button class="rib-tool active" data-spawn-rig="gekdake"><span class="ic">👑</span><span>Gekdake Rig</span></button>
+        <div class="rib-sep"></div>
+        <button class="rib-tool" data-spawn-rig="bot"><span class="ic">🤖</span><span>Savaşçı NPC</span></button>
+        <button class="rib-tool" data-spawn-rig="nextbot"><span class="ic">👁️</span><span>Nextbot AI</span></button>
+      </div>
+
+      <!-- TEST RIBBON PANE -->
+      <div class="ribbon-pane hidden" data-rib-pane="test">
+        <button class="rib-tool play btn-studio-play-trigger"><span class="ic">▶️</span><span>Play (F5)</span></button>
+        <button id="btn-studio-playhere" class="rib-tool play"><span class="ic">📍</span><span>Play Here (F6)</span></button>
+        <button class="rib-tool stop hidden btn-studio-stop-trigger"><span class="ic">⏹️</span><span>Stop (Shift+F5)</span></button>
+      </div>
+
+      <!-- VIEW RIBBON PANE -->
+      <div class="ribbon-pane hidden" data-rib-pane="view">
+        <button id="btn-view-toolbox" class="rib-tool active"><span class="ic">🧰</span><span>Toolbox</span></button>
+        <button id="btn-view-explorer" class="rib-tool active"><span class="ic">🌲</span><span>Explorer</span></button>
+        <button id="btn-view-output" class="rib-tool active"><span class="ic">💻</span><span>Output</span></button>
+        <button id="btn-view-grid" class="rib-tool active"><span class="ic">🌐</span><span>3D Grid</span></button>
       </div>
     </header>
 
+    <!-- Document Tabs Bar ([Place1 (3D)] + [Script.script x]) -->
+    <div id="studio-doctabs" class="studio-doctabs"></div>
+
+    <!-- Center Embedded BloxScript Code IDE (Shown when a Script Document Tab is active!) -->
+    <section id="studio-script-ide" class="hidden">
+      <div class="ide-toolbar">
+        <strong id="ide-script-title" style="color:#00a2ff;font-size:12.5px;margin-right:8px">Script</strong>
+        <button class="studio-btn" data-snippet="disco">🌈 Renk &amp; Altın</button>
+        <button class="studio-btn" data-snippet="spinner">🌀 Dönme</button>
+        <button class="studio-btn" data-snippet="elevator">🛗 Asansör</button>
+        <button class="studio-btn" data-snippet="mine">💥 Mayın</button>
+        <button class="studio-btn" data-snippet="teleporter">✨ Işınlanma</button>
+        <button class="studio-btn" data-snippet="weaponpad">🔨 BanHammer Verici</button>
+        <button id="btn-ide-back3d" class="studio-btn" style="margin-left:auto;background:#00a2ff;color:#fff;border:none">🌍 3D Sahneye Dön</button>
+      </div>
+      <div class="ide-editor-body">
+        <div id="ide-line-numbers">1</div>
+        <textarea id="script-textarea" spellcheck="false"></textarea>
+      </div>
+    </section>
+
     <aside class="studio-left">
       <div class="panel-header">
-        <span>🧰 Araç Kutusu (Toolbox)</span>
-        <button id="btn-save-prefab" class="studio-btn" style="padding:2px 6px;font-size:10.5px" title="Seçili parçayı Araç Kutusuna kaydet">⭐ Kaydet</button>
+        <span>Toolbox</span>
+        <button id="btn-save-prefab" class="studio-btn" style="padding:2px 6px;font-size:10px">⭐ Kaydet</button>
       </div>
       <div class="toolbox-cats">
-        <button class="tb-cat-btn active" data-tb-cat="all">Tümü</button>
-        <button class="tb-cat-btn" data-tb-cat="build">Yapı</button>
-        <button class="tb-cat-btn" data-tb-cat="mech">Mekanik</button>
-        <button class="tb-cat-btn" data-tb-cat="npc">Silah/NPC</button>
-        <button class="tb-cat-btn" data-tb-cat="models">Modeller</button>
-        <button class="tb-cat-btn" data-tb-cat="mine">⭐ Benim</button>
+        <button class="tb-cat-btn active" data-tb-cat="all">All</button>
+        <button class="tb-cat-btn" data-tb-cat="build">Parts</button>
+        <button class="tb-cat-btn" data-tb-cat="mech">Gameplay</button>
+        <button class="tb-cat-btn" data-tb-cat="npc">Rigs/Weapons</button>
+        <button class="tb-cat-btn" data-tb-cat="models">Models</button>
+        <button class="tb-cat-btn" data-tb-cat="mine">⭐ My</button>
       </div>
-      <div style="padding:6px;border-bottom:1px solid var(--border)">
-        <input id="toolbox-search" class="prop-input" placeholder="Model / parça ara...">
+      <div style="padding:5px;border-bottom:1px solid #181818">
+        <input id="toolbox-search" class="prop-input" placeholder="Search Toolbox...">
       </div>
       <div id="toolbox-grid" class="toolbox-grid"></div>
     </aside>
 
     <aside class="studio-right">
-      <div class="panel-header"><span>🌲 Gezgin (Explorer)</span></div>
-      <div style="padding:6px;border-bottom:1px solid var(--border)">
-        <input id="explorer-search" class="prop-input" placeholder="Sahne içinde ara...">
+      <div class="panel-header"><span>Explorer</span></div>
+      <div style="padding:5px;border-bottom:1px solid #333">
+        <input id="explorer-search" class="prop-input" placeholder="Filter workspace...">
       </div>
       <div id="explorer-list" class="explorer-list"></div>
 
-      <div class="panel-header"><span>🔧 Özellikler (Properties)</span></div>
+      <div class="panel-header"><span>Properties</span></div>
       <div id="properties-panel" class="properties-scroll"></div>
     </aside>
 
     <footer class="studio-bottom">
       <div class="panel-header">
-        <span>💻 Çıktı Konsolu (Output &amp; BloxScript Log)</span>
-        <button id="btn-clear-output" class="studio-btn" style="padding:2px 8px;font-size:11px">Temizle</button>
+        <span>Output</span>
+        <button id="btn-clear-output" class="studio-btn" style="padding:1px 7px;font-size:10.5px">Clear</button>
       </div>
       <div id="studio-output" class="output-log"></div>
+      <div class="studio-cmd-bar">
+        <span style="color:#00a2ff;font-weight:900;font-family:Consolas">&gt;</span>
+        <input id="studio-cmd-input" placeholder="Run a command: print('Hello Gekdake!'), world.parts.length ...">
+      </div>
     </footer>
   </div>
 
-  <!-- ==================== BLOXSCRIPT EDITOR MODAL ==================== -->
-  <div id="script-modal" class="hidden">
-    <div class="modal-window">
-      <div class="panel-header" style="padding:12px 16px;font-size:13px">
-        <span>📜 BloxScript Editörü — <strong id="script-part-name" style="color:var(--accent)">Part</strong></span>
-        <span style="font-size:11px;color:var(--text-muted)">API: part, player, world, print()</span>
-      </div>
-      <div style="padding:8px 12px;background:#141824;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-        <span style="font-size:11.5px;color:var(--text-muted);font-weight:700">Hazır Kod Şablonu Ekle:</span>
-        <button class="studio-btn" data-snippet="disco">🌈 Renk &amp; Altın</button>
-        <button class="studio-btn" data-snippet="spinner">🌀 Sürekli Dön</button>
-        <button class="studio-btn" data-snippet="elevator">🛗 Asansör</button>
-        <button class="studio-btn" data-snippet="mine">💥 Patlayan Mayın</button>
-        <button class="studio-btn" data-snippet="teleporter">✨ Işınlayıcı</button>
-        <button class="studio-btn" data-snippet="weaponpad">🗡️ Lazer &amp; Jetpack</button>
-      </div>
-      <textarea id="script-textarea" spellcheck="false"></textarea>
-      <div style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
-        <span style="font-size:11.5px;color:var(--text-muted)">Fonksiyonlar: <code>onStart()</code>, <code>onUpdate(dt)</code>, <code>onTouch(player)</code>, <code>onClick()</code></span>
-        <div style="display:flex;gap:8px">
-          <button id="btn-script-cancel" class="btn">İptal</button>
-          <button id="btn-script-save" class="btn btn-play">💾 Kodu Kaydet</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== ESC PAUSE MODAL ==================== -->
-  <div id="pause-modal" class="hidden">
-    <div class="pause-card">
-      <h2 style="text-align:center;margin-bottom:4px">⏸️ GekkyBlox Menü</h2>
-      <button id="pause-resume" class="btn btn-play" style="justify-content:center">▶ Oyuna Dön (ESC)</button>
-      <button id="pause-reset" class="btn" style="justify-content:center">💀 Karakteri Sıfırla (R)</button>
-      <button id="pause-leave" class="btn btn-danger" style="justify-content:center">🏠 Ana Menüye Çık</button>
-    </div>
-  </div>
-
   <script src="js/three-bundle.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/auth.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/textures.js"></script>
   <script src="js/avatar.js"></script>

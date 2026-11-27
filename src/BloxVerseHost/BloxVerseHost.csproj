@@ -31,6 +31,8 @@
     <EmbeddedResource Include="..\WebAssets\index.html" LogicalName="web/index.html" />
     <EmbeddedResource Include="..\WebAssets\css\styles.css" LogicalName="web/css/styles.css" />
     <EmbeddedResource Include="..\WebAssets\js\three-bundle.js" LogicalName="web/js/three-bundle.js" />
+    <EmbeddedResource Include="..\WebAssets\js\i18n.js" LogicalName="web/js/i18n.js" />
+    <EmbeddedResource Include="..\WebAssets\js\auth.js" LogicalName="web/js/auth.js" />
     <EmbeddedResource Include="..\WebAssets\js\audio.js" LogicalName="web/js/audio.js" />
     <EmbeddedResource Include="..\WebAssets\js\textures.js" LogicalName="web/js/textures.js" />
     <EmbeddedResource Include="..\WebAssets\js\avatar.js" LogicalName="web/js/avatar.js" />
