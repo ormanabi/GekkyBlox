@@ -43,12 +43,14 @@ public sealed class MainForm : Form
         StartPosition = FormStartPosition.CenterScreen;
 
 #if STUDIO_BUILD
-        Text = "GekkyBlox Studio — 3D Oyun Geliştirme Stüdyosu";
+        Text = "GEKKY STUDIO — Next-Gen 3D Game Engine & AI Suite";
         LoadEmbeddedIcon("web/studio.ico");
 #else
-        Text = "GekkyBlox — 3D Oyun Platformu, Mağaza & Stüdyo";
+        Text = "GEKKY BLOX — Next-Gen Gaming Universe";
         LoadEmbeddedIcon("web/game.ico");
 #endif
+
+        TryEnsureLocalBackendServer();
 
         _webView = new WebView2
         {
@@ -70,6 +72,26 @@ public sealed class MainForm : Form
         {
             int useDark = 1;
             DwmSetWindowAttribute(Handle, 20, ref useDark, sizeof(int));
+        }
+        catch { }
+    }
+
+    private void TryEnsureLocalBackendServer()
+    {
+        try
+        {
+            string serverScript = Path.Combine(_exeDir, "server", "server.js");
+            if (!File.Exists(serverScript)) return;
+
+            var psi = new ProcessStartInfo
+            {
+                FileName = "node",
+                Arguments = $"\"{serverScript}\"",
+                WorkingDirectory = Path.Combine(_exeDir, "server"),
+                CreateNoWindow = true,
+                UseShellExecute = false
+            };
+            Process.Start(psi);
         }
         catch { }
     }

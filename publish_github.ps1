@@ -25,7 +25,7 @@ Write-Host "GitHub Kullanıcısı: $owner" -ForegroundColor Green
 
 & $ghExe repo view "$owner/GekkyBlox" >$null 2>&1
 if ($LASTEXITCODE -ne 0) {
-    & $ghExe repo create GekkyBlox --public --source=. --remote=origin --push --description "GekkyBlox 3D Oyun Platformu, Mağaza, Avatar Creator ve GekkyBlox Studio (.EXE + Web)"
+    & $ghExe repo create GekkyBlox --public --source=. --remote=origin --push --description "GEKKY BLOX — Next-Generation 3D Gaming Universe, Gekky Studio, VR & Android Platform (.EXE + .APK + Web)"
 } else {
     git remote remove origin >$null 2>&1
     git remote add origin "https://github.com/$owner/GekkyBlox.git"
@@ -38,10 +38,16 @@ if ($LASTEXITCODE -ne 0) {
     & $ghExe api "repos/$owner/GekkyBlox/pages" -X PUT -f "source[branch]=main" -f "source[path]=/docs" >$null 2>&1
 }
 
-Write-Host "GitHub Release v1.0.0 (.EXE dosyaları) yükleniyor..." -ForegroundColor Cyan
-& $ghExe release view v1.0.0 --repo "$owner/GekkyBlox" >$null 2>&1
+Write-Host "GitHub Release v3.0.0 (.EXE ve .APK dosyaları) yükleniyor..." -ForegroundColor Cyan
+$releaseAssets = @("$PSScriptRoot\GekkyBlox.exe", "$PSScriptRoot\GekkyBloxStudio.exe")
+if (Test-Path "$PSScriptRoot\GekkyBlox.apk") {
+    $releaseAssets += "$PSScriptRoot\GekkyBlox.apk"
+}
+& $ghExe release view v3.0.0 --repo "$owner/GekkyBlox" >$null 2>&1
 if ($LASTEXITCODE -ne 0) {
-    & $ghExe release create v1.0.0 "$PSScriptRoot\GekkyBlox.exe" "$PSScriptRoot\GekkyBloxStudio.exe" --repo "$owner/GekkyBlox" --title "GekkyBlox & GekkyBlox Studio v1.0.0" --notes "Windows tek dosya .EXE sürümleri: GekkyBlox.exe (Oyun Platformu + Mağaza + Avatar Creator) ve GekkyBloxStudio.exe (3D Oyun Yapım Stüdyosu)."
+    & $ghExe release create v3.0.0 @releaseAssets --repo "$owner/GekkyBlox" --title "GEKKY BLOX & Gekky Studio v3.0.0 (.EXE + .APK + VR)" --notes "GEKKY BLOX v3.0.0 Tam Sürüm: GekkyBlox.exe (Windows Masaüstü İstemcisi + VR + R6/R15 + Gekky Coin), GekkyBloxStudio.exe (3D Oyun Motoru + Terrain + AI + GekkyScript IDE) ve GekkyBlox.apk (Android Mobil & VR Paketi)."
+} else {
+    & $ghExe release upload v3.0.0 @releaseAssets --clobber --repo "$owner/GekkyBlox"
 }
 
 $repoUrl = "https://github.com/$owner/GekkyBlox"
